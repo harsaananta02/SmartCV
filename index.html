@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartCV Builder</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2c3e50">
+
+</head>
+
+<body>
+
+<header class="topbar">
+<h1>SmartCV Builder</h1>
+<p>Create your professional CV in minutes</p>
+</header>
+
+<div class="layout">
+
+<!-- ============================= -->
+
+<!-- FORM PANEL -->
+
+<!-- ============================= -->
+
+<div class="form-panel">
+
+<h2>Fill Your Information</h2>
+
+<div class="form-section">
+
+<label>Full Name</label> <input id="name" placeholder="John Doe">
+
+<label>Job Title</label> <input id="title" placeholder="Frontend Developer">
+
+<label>Email</label> <input id="email" placeholder="john@email.com">
+
+<label>Profile Photo</label> <input type="file" id="photo">
+
+<label>Professional Summary</label>
+
+<textarea id="about"></textarea>
+
+<button onclick="generateSummary()" style="margin-top:8px;">
+Generate AI Summary
+</button>
+
+</div>
+
+<div class="form-section">
+
+<h3>Work Experience</h3>
+
+<label>Company</label> <input id="company">
+
+<label>Position</label> <input id="position">
+
+<label>Description</label>
+
+<textarea id="expdesc"></textarea>
+
+</div>
+
+<div class="form-section">
+
+<h3>Education</h3>
+
+<label>School</label> <input id="school">
+
+<label>Degree</label> <input id="degree">
+
+</div>
+
+<div class="form-section">
+
+<h3>Skills</h3>
+
+<input id="skills" placeholder="HTML, CSS, JavaScript">
+
+</div>
+
+<div class="form-section">
+
+<h3>CV Template</h3>
+
+<select id="template" onchange="changeTemplate()">
+
+<option value="modern">Modern</option>
+<option value="corporate">Corporate</option>
+<option value="creative">Creative</option>
+
+</select>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="generateCV()" class="btn-generate">
+Generate CV
+</button>
+
+<button onclick="downloadPDF()" class="btn-download">
+Download PDF
+</button>
+
+</div>
+
+</div>
+
+<!-- ============================= -->
+
+<!-- PREVIEW PANEL -->
+
+<!-- ============================= -->
+
+<div class="preview-panel">
+
+<div>
+
+<h2 style="margin-bottom:20px;">Live CV Preview</h2>
+
+<div id="cv-preview" class="cv-paper modern">
+
+<div class="cv-header">
+
+<img id="cv-photo" class="cv-photo">
+
+<div>
+<h1 id="cv-name">Your Name</h1>
+<p id="cv-title">Job Title</p>
+<p id="cv-email">email@email.com</p>
+</div>
+
+</div>
+
+<div class="cv-body">
+
+<div class="cv-left">
+
+<h3>Skills</h3>
+<ul id="cv-skills"></ul>
+
+<h3>Education</h3>
+<p id="cv-education"></p>
+
+</div>
+
+<div class="cv-right">
+
+<h3>Profile</h3>
+<p id="cv-about"></p>
+
+<h3>Experience</h3>
+
+<div class="cv-exp">
+<p id="cv-position"></p>
+<p id="cv-company"></p>
+<p id="cv-expdesc"></p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
